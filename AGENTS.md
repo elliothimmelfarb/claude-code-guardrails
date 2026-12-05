@@ -22,5 +22,5 @@ Run `npm ci`, then `npm test`. The Python side also runs alone with `python3 -m 
 ## Before committing
 
 - Run `gitleaks detect --source .`.
-- Keep personal names, home paths and secrets out of the repo.
+- Keep personal names, home paths, and secrets out of the repo.
 - Write docs in plain sentences, with no em dashes. `python3 hooks/check-writing.py README.md AGENTS.md CLAUDE.md` checks this.
