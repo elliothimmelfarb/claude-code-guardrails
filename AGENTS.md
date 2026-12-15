@@ -2,15 +2,12 @@
 
 This repo is a set of standalone Claude Code hooks. People copy single files out of `hooks/`, so each hook must work alone: one file, no imports from this repo, and no runtime dependencies beyond Python 3 or Node (plus Playwright for `check-report.cjs`).
 
-## Layout
+## Examples
 
-- `hooks/`: the hooks. Each one documents its settings in its header comment.
-- `tests/`: `test_*.py` use stdlib `unittest`, `*.test.cjs` use `node:test`. `tests/fixtures/` holds the HTML pages for check-report.
-- `examples/`: `settings.json` wires every hook, and `writing-rules.json` is a sample rules file. A change to how a hook is wired or configured must update these and the README.
+`examples/settings.json` wires every hook. A change to how a hook is wired or configured must update it, `examples/writing-rules.json` and the README.
 
 ## How hooks behave
 
-- PreToolUse hooks read the tool call as JSON on stdin. Exit 2 blocks the call and sends stderr to Claude. Exit 0 allows it.
 - Error messages tell Claude what to do instead, not just what was wrong.
 - A guard that cannot read its config should block and say so, not silently pass.
 - Anything specific to one machine or person (paths, phrases, widths) is a setting, never a constant.
